@@ -155,7 +155,7 @@
           <ul class="checklist">
             <li><span class="checklist__item">نرخ‌ها برای خودروهای ساخت ۱۳۹۰ تا ۱۴۰۵ است (تا ۱۵ سال عمر).</span></li>
             <li><span class="checklist__item">برای خودروهای بیش از ۱۵ سال، به ازای هر سال مازاد ۲٪ به حق بیمه اضافه می‌شود، حداکثر ۲۰٪.</span></li>
-            <li><span class="checklist__item">با پرداخت نقدی ۲٫۵٪ از مبلغ جدول کم می‌شود.</span></li>
+            <li><span class="checklist__item">با پرداخت نقدی، ۲٫۵٪ در مرحله‌ی آخر (بعد از اضافه کهنگی) کم می‌شود.</span></li>
             <li><span class="checklist__item">هر سال بدون خسارت ۵٪ تخفیف، تا سقف ۷۰٪.</span></li>
             <li><span class="checklist__item">این نرخ تقریبی است و مبلغ نهایی هنگام صدور بیمه‌نامه تأیید می‌شود.</span></li>
           </ul>
@@ -225,12 +225,14 @@
           var age = 1405 - year;
           var aging = Math.min(0.2, Math.max(0, age - 15) * 0.02);
           var cashD = cash ? 0.025 : 0;
-          var final = Math.round(table * (1 + aging - cashD));
+          var afterAging = table * (1 + aging);
+          var cashAmt = afterAging * cashD;
+          var final = Math.round(afterAging - cashAmt);
           $("o-table").textContent = money(table);
           $("o-nc").textContent = pct(years * 0.05);
           $("o-aging").textContent = pct(aging);
           $("o-age").textContent = "عمر خودرو: " + fa(age) + " سال";
-          $("o-cash").textContent = pct(cashD);
+          $("o-cash").textContent = cash ? pct(cashD) + " (" + money(cashAmt) + "−)" : pct(0);
           $("o-final").textContent = money(final);
         }
 
