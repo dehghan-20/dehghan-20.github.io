@@ -14,68 +14,91 @@
     <link rel="stylesheet" href="hark-hero.css" />
     <style>
       :root { --sans: "Vazirmatn", Tahoma, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
-      .x-calc { display: grid; gap: 18px; padding: 20px; border-radius: var(--r-l); background: var(--fill-tertiary); align-content: start; }
-      .x-field { display: grid; gap: 6px; }
-      .x-field > label, .x-field > .x-label { font: var(--type-label); color: var(--text-secondary); }
+      html, body { overflow-x: hidden; }
+      .page { padding-block: 10px 32px; gap: 12px; }
+      .main { gap: 12px; }
+      /* top bar */
+      .x-bar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .x-bar img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; flex: none; }
+      .x-bar h1 { margin: 0; font: var(--weight-bold) var(--size-body)/1.35 var(--sans); color: var(--text-primary); }
+      .x-bar p { margin: 0; font: var(--type-caption); color: var(--text-secondary); }
+      /* calculator card */
+      .x-calc { display: grid; gap: 12px; padding: 12px; border-radius: var(--r-l); background: var(--fill-tertiary); max-width: 560px; width: 100%; margin-inline: auto; box-sizing: border-box; }
+      .x-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+      .x-grid .x-full { grid-column: 1 / -1; }
+      @media (max-width: 339px) { .x-grid, .x-mini { grid-template-columns: minmax(0, 1fr); } }
+      .x-field { display: grid; gap: 3px; min-width: 0; }
+      .x-field > label, .x-field > .x-label { font: var(--type-caption); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .x-input {
+        box-sizing: border-box;
         min-height: var(--tap);
-        padding: 8px 12px;
+        height: var(--tap);
+        padding: 0 10px;
         border-radius: var(--r-s);
         border: 1px solid var(--stroke-primary);
         background: var(--fill-primary-on);
         color: var(--text-primary);
-        font: var(--type-body);
+        font: var(--weight-medium) 16px/1.2 var(--sans);
         width: 100%;
+        min-width: 0;
       }
       .x-input:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
-      .x-hint { font: var(--type-caption); color: var(--text-secondary); }
-      .x-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--r-s); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); }
+      .x-seg { overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; border-radius: var(--r-s); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); }
       .x-seg button {
         min-height: var(--tap);
         border: 0;
-        border-radius: 9px;
+        border-radius: 0;
         background: transparent;
         color: var(--text-primary);
-        font: var(--type-label);
+        font: var(--weight-medium) 16px/1 var(--sans);
         cursor: pointer;
         transition: background var(--dur-quick) var(--ease-out);
       }
       .x-seg button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
-      .x-result { display: grid; gap: 18px; align-content: start; }
-      .x-result .row--total dd { font: var(--type-display); }
-      .x-result .btn { justify-self: start; white-space: normal; }
-      .x-logo { display: block; width: 88px; height: 88px; object-fit: contain; border-radius: var(--r-s); margin-bottom: 12px; }
-      .x-foot-brand { display: inline-flex; align-items: center; gap: 10px; }
-      .x-logo--sm { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; flex: none; }
+      /* result */
+      .x-result { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--stroke-secondary); }
+      .x-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 0; }
+      .x-total dt { font: var(--type-label); color: var(--text-secondary); }
+      .x-total dd { margin: 0; font: var(--type-display); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+      .x-mini { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 12px; margin: 0; font: var(--type-caption); }
+      .x-mini > div { display: flex; justify-content: space-between; gap: 6px; min-width: 0; }
+      .x-mini dt { color: var(--text-secondary); white-space: nowrap; }
+      .x-mini dd { margin: 0; color: var(--text-primary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .x-result .fineprint { margin: 0; }
+      .x-cta {
+        display: flex; align-items: center; justify-content: center;
+        min-height: 50px; padding: 8px 16px; box-sizing: border-box;
+        border-radius: var(--r-m);
+        background: var(--fill-primary); color: var(--text-primary-on);
+        font: var(--weight-bold) var(--size-body)/1.3 var(--sans);
+        text-decoration: none; text-align: center;
+      }
+      .x-cta:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+      /* accordions */
+      .x-acc { max-width: 560px; width: 100%; margin-inline: auto; border: 1px solid var(--stroke-secondary); border-radius: var(--r-m); padding: 0 12px; box-sizing: border-box; }
+      .x-acc summary { min-height: var(--tap); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; font: var(--type-label); color: var(--text-primary); }
+      .x-acc summary::-webkit-details-marker { display: none; }
+      .x-acc summary::after { content: "+"; font: var(--type-heading); color: var(--text-secondary); }
+      .x-acc[open] summary::after { content: "−"; }
+      .x-acc[open] { padding-bottom: 12px; }
+      .x-foot-brand { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .x-logo--sm { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; flex: none; }
     </style>
   </head>
   <body>
     <div class="page" id="top">
-      <header class="nav glass" data-auto></header>
+      <header class="x-bar">
+        <img src="pasargad-logo.png" alt="بیمه پاسارگاد" width="38" height="38" />
+        <div>
+          <h1>استعلام آنلاین بیمه شخص ثالث</h1>
+          <p>نمایندگی پاسارگاد · مریم خیاط · ۱۴۰۵</p>
+        </div>
+      </header>
       <main class="main">
-        <section class="hero">
-          <div class="hero__copy">
-            <img class="x-logo" src="pasargad-logo.png" alt="بیمه پاسارگاد" width="88" height="88" />
-            <p class="hero__eyebrow">بیمه پاسارگاد · یزد</p>
-            <h1>استعلام آنلاین بیمه شخص ثالث</h1>
-            <p class="hero__sub">نرخ‌نامه سال ۱۴۰۵ — نمایندگی بیمه پاسارگاد، مریم خیاط</p>
-          </div>
-          <aside class="callout" aria-label="قدم بعدی">
-            <p class="callout__head">قدم بعدی</p>
-            <p class="callout__lead"><strong>نرخ را حساب کنید و در دایرکت بفرستید.</strong> بیمه‌نامه را همان‌جا صادر می‌کنیم.</p>
-            <a class="btn" href="https://ig.me/m/bimeh.2527" target="_blank" rel="noopener">خرید / مشاوره در دایرکت اینستاگرام</a>
-            <p class="fineprint">صفحه اینستاگرام: <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
-          </aside>
-        </section>
-
-        <section class="section" id="calc" data-nav="محاسبه">
-          <div class="head">
-            <p class="head__eyebrow">ماشین‌حساب</p>
-            <h2>خودروی خود را انتخاب کنید؛ حق بیمه همین‌جا حساب می‌شود.</h2>
-          </div>
-          <div class="pair">
+        <section id="calc" data-nav="محاسبه" aria-label="ماشین‌حساب حق بیمه">
             <div class="x-calc">
-              <div class="x-field">
+             <div class="x-grid">
+              <div class="x-field x-full">
                 <label for="type">نوع خودرو</label>
                 <select class="x-input" id="type">
                   <option value="pride">چهار سیلندر (پراید)</option>
@@ -100,9 +123,8 @@
                 <select class="x-input" id="years"></select>
               </div>
               <div class="x-field">
-                <label for="made">سال ساخت خودرو</label>
+                <label for="made">سال ساخت <span id="made-hint">(۱۳۰۰–۱۴۰۵)</span></label>
                 <input class="x-input" id="made" type="text" inputmode="numeric" value="۱۴۰۰" aria-describedby="made-hint" />
-                <span class="x-hint" id="made-hint">بین ۱۳۰۰ تا ۱۴۰۵</span>
               </div>
               <div class="x-field" role="group" aria-labelledby="pay-label">
                 <span class="x-label" id="pay-label">نحوه پرداخت</span>
@@ -111,25 +133,23 @@
                   <button type="button" data-pay="cash" aria-pressed="false">نقدی</button>
                 </div>
               </div>
-            </div>
-            <div class="x-result" aria-live="polite">
-              <div class="breakdown">
-                <dl>
-                  <div class="row"><dt>مبلغ جدول</dt><dd id="o-table">—</dd></div>
-                  <div class="row"><dt>تخفیف عدم خسارت <small>در مبلغ جدول لحاظ شده</small></dt><dd id="o-nc">—</dd></div>
-                  <div class="row"><dt>اضافه نرخ کهنگی <small id="o-age">—</small></dt><dd id="o-aging">—</dd></div>
-                  <div class="row"><dt>تخفیف نقدی</dt><dd id="o-cash">—</dd></div>
-                  <div class="row row--total"><dt>حق بیمه نهایی</dt><dd id="o-final">—</dd></div>
+             </div>
+              <div class="x-result" aria-live="polite">
+                <dl class="x-total"><dt>حق بیمه نهایی</dt><dd id="o-final">—</dd></dl>
+                <dl class="x-mini">
+                  <div><dt>مبلغ جدول</dt><dd id="o-table">—</dd></div>
+                  <div><dt>عدم خسارت*</dt><dd id="o-nc">—</dd></div>
+                  <div><dt>اضافه کهنگی</dt><dd id="o-aging">—</dd></div>
+                  <div><dt>تخفیف نقدی</dt><dd id="o-cash">—</dd></div>
                 </dl>
-                <p class="fineprint">نرخ تقریبی است و هنگام صدور تأیید می‌شود.</p>
+                <p class="fineprint"><span id="o-age">—</span> · * در مبلغ جدول لحاظ شده · نرخ تقریبی است و هنگام صدور تأیید می‌شود.</p>
+                <a class="x-cta" href="https://ig.me/m/bimeh.2527" target="_blank" rel="noopener">ارسال نرخ در دایرکت و خرید</a>
               </div>
-              <a class="btn" href="https://ig.me/m/bimeh.2527" target="_blank" rel="noopener">همین نرخ را در دایرکت بفرستید تا بیمه‌نامه را صادر کنیم</a>
             </div>
-          </div>
         </section>
 
-        <section class="section" id="notes" data-nav="نکته‌ها">
-          <div class="head"><h2>نکته‌های مهم</h2></div>
+        <details class="x-acc" id="notes" data-nav="نکته‌ها">
+          <summary>نکته‌های مهم</summary>
           <ul class="checklist">
             <li><span class="checklist__item">نرخ‌ها برای خودروهای ساخت ۱۳۹۰ تا ۱۴۰۵ است (تا ۱۵ سال عمر).</span></li>
             <li><span class="checklist__item">برای خودروهای بیش از ۱۵ سال، به ازای هر سال مازاد ۲٪ به حق بیمه اضافه می‌شود، حداکثر ۲۰٪.</span></li>
@@ -137,10 +157,10 @@
             <li><span class="checklist__item">هر سال بدون خسارت ۵٪ تخفیف، تا سقف ۷۰٪.</span></li>
             <li><span class="checklist__item">این نرخ تقریبی است و مبلغ نهایی هنگام صدور بیمه‌نامه تأیید می‌شود.</span></li>
           </ul>
-        </section>
+        </details>
 
-        <section class="section" id="steps" data-nav="مراحل">
-          <div class="head"><h2>سه قدم تا بیمه‌نامه</h2></div>
+        <details class="x-acc" id="steps" data-nav="مراحل">
+          <summary>سه قدم تا بیمه‌نامه</summary>
           <div class="steps">
             <article class="step">
               <div class="step__intro"><p class="step__num">۱</p></div>
@@ -158,11 +178,10 @@
               <div><h3>بیمه‌نامه را از نمایندگی پاسارگاد تحویل بگیرید.</h3></div>
             </article>
           </div>
-        </section>
+        </details>
       </main>
       <footer class="foot">
-        <p class="x-foot-brand"><img class="x-logo--sm" src="pasargad-logo.png" alt="بیمه پاسارگاد" width="40" height="40" /><span>نمایندگی بیمه پاسارگاد — مریم خیاط</span> · <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
-        <nav aria-label="بازگشت به بخش‌ها" data-auto></nav>
+        <p class="x-foot-brand"><img class="x-logo--sm" src="pasargad-logo.png" alt="بیمه پاسارگاد" width="28" height="28" /><span>نمایندگی بیمه پاسارگاد — مریم خیاط</span> · <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
       </footer>
     </div>
