@@ -44,6 +44,9 @@
       .x-result { display: grid; gap: 18px; align-content: start; }
       .x-result .row--total dd { font: var(--type-display); }
       .x-result .btn { justify-self: start; white-space: normal; }
+      .x-logo { display: block; width: 88px; height: 88px; object-fit: contain; border-radius: var(--r-s); margin-bottom: 12px; }
+      .x-foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+      .x-logo--sm { width: 40px; height: 40px; object-fit: contain; border-radius: 8px; flex: none; }
     </style>
   </head>
   <body>
@@ -52,6 +55,7 @@
       <main class="main">
         <section class="hero">
           <div class="hero__copy">
+            <img class="x-logo" src="pasargad-logo.png" alt="بیمه پاسارگاد" width="88" height="88" />
             <p class="hero__eyebrow">بیمه پاسارگاد · یزد</p>
             <h1>استعلام آنلاین بیمه شخص ثالث</h1>
             <p class="hero__sub">نرخ‌نامه سال ۱۴۰۵ — نمایندگی بیمه پاسارگاد، مریم خیاط</p>
@@ -157,7 +161,7 @@
         </section>
       </main>
       <footer class="foot">
-        <p>نمایندگی بیمه پاسارگاد — مریم خیاط · <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
+        <p class="x-foot-brand"><img class="x-logo--sm" src="pasargad-logo.png" alt="بیمه پاسارگاد" width="40" height="40" /><span>نمایندگی بیمه پاسارگاد — مریم خیاط</span> · <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
         <nav aria-label="بازگشت به بخش‌ها" data-auto></nav>
         <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
       </footer>
