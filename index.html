@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>استعلام آنلاین بیمه شخص ثالث | نمایندگی بیمه پاسارگاد، مریم خیاط</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <style>
+      :root { --sans: "Vazirmatn", Tahoma, "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; }
+      .x-calc { display: grid; gap: 18px; padding: 20px; border-radius: var(--r-l); background: var(--fill-tertiary); align-content: start; }
+      .x-field { display: grid; gap: 6px; }
+      .x-field > label, .x-field > .x-label { font: var(--type-label); color: var(--text-secondary); }
+      .x-input {
+        min-height: var(--tap);
+        padding: 8px 12px;
+        border-radius: var(--r-s);
+        border: 1px solid var(--stroke-primary);
+        background: var(--fill-primary-on);
+        color: var(--text-primary);
+        font: var(--type-body);
+        width: 100%;
+      }
+      .x-input:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+      .x-hint { font: var(--type-caption); color: var(--text-secondary); }
+      .x-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: var(--r-s); background: var(--fill-primary-on); border: 1px solid var(--stroke-primary); }
+      .x-seg button {
+        min-height: var(--tap);
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: var(--text-primary);
+        font: var(--type-label);
+        cursor: pointer;
+        transition: background var(--dur-quick) var(--ease-out);
+      }
+      .x-seg button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); }
+      .x-result { display: grid; gap: 18px; align-content: start; }
+      .x-result .row--total dd { font: var(--type-display); }
+      .x-result .btn { justify-self: start; white-space: normal; }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="hero">
+          <div class="hero__copy">
+            <p class="hero__eyebrow">بیمه پاسارگاد · یزد</p>
+            <h1>استعلام آنلاین بیمه شخص ثالث</h1>
+            <p class="hero__sub">نرخ‌نامه سال ۱۴۰۵ — نمایندگی بیمه پاسارگاد، مریم خیاط</p>
+          </div>
+          <aside class="callout" aria-label="قدم بعدی">
+            <p class="callout__head">قدم بعدی</p>
+            <p class="callout__lead"><strong>نرخ را حساب کنید و در دایرکت بفرستید.</strong> بیمه‌نامه را همان‌جا صادر می‌کنیم.</p>
+            <a class="btn" href="https://ig.me/m/bimeh.2527" target="_blank" rel="noopener">خرید / مشاوره در دایرکت اینستاگرام</a>
+            <p class="fineprint">صفحه اینستاگرام: <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
+          </aside>
+        </section>
+
+        <section class="section" id="calc" data-nav="محاسبه">
+          <div class="head">
+            <p class="head__eyebrow">ماشین‌حساب</p>
+            <h2>خودروی خود را انتخاب کنید؛ حق بیمه همین‌جا حساب می‌شود.</h2>
+          </div>
+          <div class="pair">
+            <div class="x-calc">
+              <div class="x-field">
+                <label for="type">نوع خودرو</label>
+                <select class="x-input" id="type">
+                  <option value="pride">چهار سیلندر (پراید)</option>
+                  <option value="fourCyl" selected>چهار سیلندر (به جز پراید)</option>
+                  <option value="sixCyl">شش سیلندر</option>
+                </select>
+              </div>
+              <div class="x-field">
+                <label for="cov">پوشش مالی</label>
+                <select class="x-input" id="cov">
+                  <option value="0">۷۰ میلیون</option>
+                  <option value="1">۸۰ میلیون</option>
+                  <option value="2" selected>۱۰۰ میلیون</option>
+                  <option value="3">۲۰۰ میلیون</option>
+                  <option value="4">۳۰۰ میلیون</option>
+                  <option value="5">۴۰۰ میلیون</option>
+                  <option value="6">۵۰۰ میلیون</option>
+                </select>
+              </div>
+              <div class="x-field">
+                <label for="years">سال‌های بدون خسارت</label>
+                <select class="x-input" id="years"></select>
+              </div>
+              <div class="x-field">
+                <label for="made">سال ساخت خودرو</label>
+                <input class="x-input" id="made" type="text" inputmode="numeric" value="۱۴۰۰" aria-describedby="made-hint" />
+                <span class="x-hint" id="made-hint">بین ۱۳۰۰ تا ۱۴۰۵</span>
+              </div>
+              <div class="x-field" role="group" aria-labelledby="pay-label">
+                <span class="x-label" id="pay-label">نحوه پرداخت</span>
+                <div class="x-seg">
+                  <button type="button" data-pay="inst" aria-pressed="true">اقساطی</button>
+                  <button type="button" data-pay="cash" aria-pressed="false">نقدی</button>
+                </div>
+              </div>
+            </div>
+            <div class="x-result" aria-live="polite">
+              <div class="breakdown">
+                <dl>
+                  <div class="row"><dt>مبلغ جدول</dt><dd id="o-table">—</dd></div>
+                  <div class="row"><dt>تخفیف عدم خسارت <small>در مبلغ جدول لحاظ شده</small></dt><dd id="o-nc">—</dd></div>
+                  <div class="row"><dt>اضافه نرخ کهنگی <small id="o-age">—</small></dt><dd id="o-aging">—</dd></div>
+                  <div class="row"><dt>تخفیف نقدی</dt><dd id="o-cash">—</dd></div>
+                  <div class="row row--total"><dt>حق بیمه نهایی</dt><dd id="o-final">—</dd></div>
+                </dl>
+                <p class="fineprint">نرخ تقریبی است و هنگام صدور تأیید می‌شود.</p>
+              </div>
+              <a class="btn" href="https://ig.me/m/bimeh.2527" target="_blank" rel="noopener">همین نرخ را در دایرکت بفرستید تا بیمه‌نامه را صادر کنیم</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="notes" data-nav="نکته‌ها">
+          <div class="head"><h2>نکته‌های مهم</h2></div>
+          <ul class="checklist">
+            <li><span class="checklist__item">نرخ‌ها برای خودروهای ساخت ۱۳۹۰ تا ۱۴۰۵ است (تا ۱۵ سال عمر).</span></li>
+            <li><span class="checklist__item">برای خودروهای بیش از ۱۵ سال، به ازای هر سال مازاد ۲٪ به حق بیمه اضافه می‌شود، حداکثر ۲۰٪.</span></li>
+            <li><span class="checklist__item">با پرداخت نقدی ۲٫۵٪ از مبلغ جدول کم می‌شود.</span></li>
+            <li><span class="checklist__item">هر سال بدون خسارت ۵٪ تخفیف، تا سقف ۷۰٪.</span></li>
+            <li><span class="checklist__item">این نرخ تقریبی است و مبلغ نهایی هنگام صدور بیمه‌نامه تأیید می‌شود.</span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="steps" data-nav="مراحل">
+          <div class="head"><h2>سه قدم تا بیمه‌نامه</h2></div>
+          <div class="steps">
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۱</p></div>
+              <div><h3>نرخ را همین‌جا حساب کنید.</h3></div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۲</p></div>
+              <div>
+                <h3>در دایرکت <span dir="ltr">@bimeh.2527</span> نوع خودرو و نرخ را بفرستید.</h3>
+                <div class="links"><a class="btn" href="https://ig.me/m/bimeh.2527" target="_blank" rel="noopener">ارسال دایرکت</a></div>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step__intro"><p class="step__num">۳</p></div>
+              <div><h3>بیمه‌نامه را از نمایندگی پاسارگاد تحویل بگیرید.</h3></div>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="foot">
+        <p>نمایندگی بیمه پاسارگاد — مریم خیاط · <a class="link" href="https://www.instagram.com/bimeh.2527/" target="_blank" rel="noopener" dir="ltr">@bimeh.2527</a></p>
+        <nav aria-label="بازگشت به بخش‌ها" data-auto></nav>
+        <a class="badge" href="https://hark.com/" target="_blank" rel="noopener"><span class="hark-mark"></span><span>built by hark</span></a>
+      </footer>
+    </div>
+    <script type="application/json" id="rates">
+{"pride":[[114554000,115768000,118197000,126531000,132326000,137810000,142923000],[108826300,109979600,112287150,120204450,125709700,130919500,135776850],[103098600,104191200,106377300,113877900,119093400,124029000,128630700],[97370900,98402800,100467450,107551350,112477100,117138500,121484550],[91643200,92614400,94557600,101224800,105860800,110248000,114338400],[85915500,86826000,88647750,94898250,99244500,103357500,107192250],[80187800,81037600,82737900,88571700,92628200,96467000,100046100],[74460100,75249200,76828050,82245150,86011900,89576500,92899950],[68732400,69460800,70918200,75918600,79395600,82686000,85753800],[63004700,63672400,65008350,69592050,72779300,75795500,78607650],[57277000,57884000,59098500,63265500,66163000,68905000,71461500],[51549300,52095600,53188650,56938950,59546700,62014500,64315350],[45821600,46307200,47278800,50612400,52930400,55124000,57169200],[40093900,40518800,41368950,44285850,46314100,48233500,50023050],[34366200,34730400,35459100,37959300,39697800,41343000,42876900]],"fourCyl":[[131815000,133243000,136097000,145894000,152707000,159154000,165164000],[125224250,126580850,129292150,138599300,145071650,151196300,156905800],[118633500,119918700,122487300,131304600,137436300,143238600,148647600],[112042750,113256550,115682450,124009900,129800950,135280900,140389400],[105452000,106594400,108877600,116715200,122165600,127323200,132131200],[98861250,99932250,102072750,109420500,114530250,119365500,123873000],[92270500,93270100,95267900,102125800,106894900,111407800,115614800],[85679750,86607950,88463050,94831100,99259550,103450100,107356600],[79089000,79945800,81658200,87536400,91624200,95492400,99098400],[72498250,73283650,74853350,80241700,83988850,87534700,90840200],[65907500,66621500,68048500,72947000,76353500,79577000,82582000],[59316750,59959350,61243650,65652300,68718150,71619300,74323800],[52726000,53297200,54438800,58357600,61082800,63661600,66065600],[46135250,46635050,47633950,51062900,53447450,55703900,57807400],[39544500,39972900,40829100,43768200,45812100,47746200,49549200]],"sixCyl":[[145602000,147199000,150394000,161357000,168981000,176197000,182922000],[138321900,139839050,142874300,153289150,160531950,167387150,173775900],[131041800,132479100,135354600,145221300,152082900,158577300,164629800],[123761700,125119150,127834900,137153450,143633850,149767450,155483700],[116481600,117759200,120315200,129085600,135184800,140957600,146337600],[109201500,110399250,112795500,121017750,126735750,132147750,137191500],[101921400,103039300,105275800,112949900,118286700,123337900,128045400],[94641300,95679350,97756100,104882050,109837650,114528050,118899300],[87361200,88319400,90236400,96814200,101388600,105718200,109753200],[80081100,80959450,82716700,88746350,92939550,96908350,100607100],[72801000,73599500,75197000,80678500,84490500,88098500,91461000],[65520900,66239550,67677300,72610650,76041450,79288650,82314900],[58240800,58879600,60157600,64542800,67592400,70478800,73168800],[50960700,51519650,52637900,56474950,59143350,61668950,64022700],[43680600,44159700,45118200,48407100,50694300,52859100,54876600]]}
+    </script>
+    <script src="hark.js"></script>
+    <script>
+      (function () {
+        var RATES = JSON.parse(document.getElementById("rates").textContent);
+        var FA = "۰۱۲۳۴۵۶۷۸۹";
+        function fa(n) { return String(n).replace(/[0-9]/g, function (d) { return FA[d]; }).replace(/\./g, "٫"); }
+        function money(n) { return fa(Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")).replace(/,/g, "٬"); }
+        function pct(p) { return fa(Math.round(p * 1000) / 10) + "٪"; }
+        function toLatin(s) { return String(s).replace(/[۰-۹]/g, function (d) { return FA.indexOf(d); }).replace(/[٠-٩]/g, function (d) { return d.charCodeAt(0) - 0x660; }); }
+
+        var $ = function (id) { return document.getElementById(id); };
+        var yearsSel = $("years");
+        for (var y = 0; y <= 14; y++) {
+          var o = document.createElement("option");
+          o.value = y;
+          o.textContent = fa(y) + " سال (" + fa(y * 5) + "٪ تخفیف)";
+          yearsSel.appendChild(o);
+        }
+        var cash = false;
+        var made = $("made");
+
+        function readYear() {
+          var v = parseInt(toLatin(made.value).replace(/\D/g, ""), 10);
+          if (isNaN(v)) v = 1400;
+          return Math.min(1405, Math.max(1300, v));
+        }
+
+        function calc() {
+          var type = $("type").value;
+          var years = parseInt(yearsSel.value, 10);
+          var cov = parseInt($("cov").value, 10);
+          var table = RATES[type][years][cov];
+          var year = readYear();
+          var age = 1405 - year;
+          var aging = Math.min(0.2, Math.max(0, age - 15) * 0.02);
+          var cashD = cash ? 0.025 : 0;
+          var final = Math.round(table * (1 + aging - cashD));
+          $("o-table").textContent = money(table);
+          $("o-nc").textContent = pct(years * 0.05);
+          $("o-aging").textContent = pct(aging);
+          $("o-age").textContent = "عمر خودرو: " + fa(age) + " سال";
+          $("o-cash").textContent = pct(cashD);
+          $("o-final").textContent = money(final);
+        }
+
+        ["type", "cov", "years"].forEach(function (id) { $(id).addEventListener("change", calc); });
+        made.addEventListener("input", calc);
+        made.addEventListener("blur", function () { made.value = fa(readYear()); calc(); });
+        document.querySelectorAll(".x-seg button").forEach(function (b) {
+          b.addEventListener("click", function () {
+            cash = b.dataset.pay === "cash";
+            document.querySelectorAll(".x-seg button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+            calc();
+          });
+        });
+        calc();
+      })();
+    </script>
+  </body>
+</html>
